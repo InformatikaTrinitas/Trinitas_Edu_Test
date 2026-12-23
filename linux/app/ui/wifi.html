@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:;"
+    />
+    <title>Pengaturan Wi-Fi</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="wifi.css" />
+  </head>
+  <body>
+    <div class="backdrop" id="backdrop">
+      <section class="sheet" role="dialog" aria-modal="true" aria-label="Pengaturan Wi-Fi">
+        <header class="titlebar">
+          <span class="brand">Pengaturan Wi-Fi</span>
+          <div class="win-actions">
+            <button class="win-btn close" id="btnClose" title="Tutup (Esc)" aria-label="Tutup">
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                <path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1.1" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="wifi">
+      <section class="current">
+        <span class="symbol" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
+            <path
+              d="M12 18.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Zm0-5.5c-1.9 0-3.7.7-5.1 1.9l1.6 1.9a5.6 5.6 0 0 1 7 0l1.6-1.9A7.9 7.9 0 0 0 12 13Zm0-5.5c-3.2 0-6.1 1.2-8.3 3.2l1.6 1.9A10.2 10.2 0 0 1 12 10a10.2 10.2 0 0 1 6.7 2.6l1.6-1.9A12.7 12.7 0 0 0 12 7.5Z"
+            />
+          </svg>
+        </span>
+        <div class="current-text">
+          <div class="caption">Jaringan saat ini</div>
+          <div class="ssid" id="currentSsid">Tidak diketahui</div>
+        </div>
+        <button class="btn ghost refresh" id="btnRefresh">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path
+              d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.74 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35Z"
+            />
+          </svg>
+          Segarkan
+        </button>
+      </section>
+
+      <div class="list-head">
+        <span class="caption">Jaringan tersedia</span>
+        <span class="count" id="count"></span>
+      </div>
+
+      <div class="list" id="list" role="listbox" aria-label="Jaringan Wi-Fi">
+        <div class="empty">Memindai jaringan&hellip;</div>
+      </div>
+
+      <div class="connect-row">
+        <input
+          class="input"
+          id="password"
+          type="password"
+          placeholder="Password Wi-Fi"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Password Wi-Fi"
+        />
+        <button class="btn primary connect" id="btnConnect">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 18.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Zm0-5.5c-1.9 0-3.7.7-5.1 1.9l1.6 1.9a5.6 5.6 0 0 1 7 0l1.6-1.9A7.9 7.9 0 0 0 12 13Zm0-5.5c-3.2 0-6.1 1.2-8.3 3.2l1.6 1.9A10.2 10.2 0 0 1 12 10a10.2 10.2 0 0 1 6.7 2.6l1.6-1.9A12.7 12.7 0 0 0 12 7.5Z"
+            />
+          </svg>
+          Hubungkan
+        </button>
+      </div>
+
+      <div class="status" id="status" role="status" aria-live="polite">
+        <span class="spinner hidden" id="statusSpinner"></span>
+        <span id="statusText"></span>
+      </div>
+
+      <p class="note">
+        Pemindaian Wi-Fi memakai NetworkManager (nmcli). Password tidak disimpan oleh aplikasi;
+        NetworkManager menyimpan profil jaringan seperti biasa.
+      </p>
+
+      <div class="footer-row">
+        <button class="btn secondary settings" id="btnSettings">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path
+              d="M19.14 12.94a7.5 7.5 0 0 0 .06-.94 7.5 7.5 0 0 0-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.62l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7.3 7.3 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.58.24-1.12.56-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.71 8.86a.5.5 0 0 0 .12.62l2.03 1.58a7.5 7.5 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.62l1.92 3.32c.12.22.38.3.59.22l2.39-.96c.5.38 1.04.7 1.62.94l.36 2.54c.04.24.25.42.5.42h3.84c.25 0 .46-.18.5-.42l.36-2.54c.58-.24 1.12-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.62l-2.03-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z"
+            />
+          </svg>
+          Buka Pengaturan Jaringan Linux
+        </button>
+      </div>
+        </main>
+      </section>
+    </div>
+
+    <script src="wifi.js"></script>
+  </body>
+</html>

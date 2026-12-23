@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:;"
+    />
+    <title>Tidak dapat terhubung</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="offline.css" />
+  </head>
+  <body>
+    <main class="offline">
+      <section class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+            <path
+              d="M2.27 3.28 3.7 1.85l18.45 18.45-1.43 1.43-3.1-3.1a1.75 1.75 0 0 0-3.28.87 1.75 1.75 0 0 0 3.5.05v-.05l-1.2-1.2ZM12 18.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Zm0-5.5c-.9 0-1.76.16-2.56.45l1.9 1.9a7 7 0 0 1 1.12-.09c1.4 0 2.7.42 3.79 1.14l1.57-1.86A8.9 8.9 0 0 0 12 13Zm0-5.5c-2.35 0-4.53.63-6.4 1.72l1.57 1.86a9.9 9.9 0 0 1 9.66 0l1.57-1.86A11.9 11.9 0 0 0 12 7.5Z"
+            />
+          </svg>
+        </div>
+
+        <h1>Tidak dapat terhubung</h1>
+        <p class="message" id="message">Tidak dapat memuat portal pembelajaran.</p>
+        <p class="detail hidden" id="detail"></p>
+
+        <div class="buttons">
+          <button class="btn primary" id="btnRetry">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <path
+                d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.74 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35Z"
+              />
+            </svg>
+            <span id="retryLabel">Coba Lagi</span>
+          </button>
+          <button class="btn secondary" id="btnWifi">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 18.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Zm0-5.5c-1.9 0-3.7.7-5.1 1.9l1.6 1.9a5.6 5.6 0 0 1 7 0l1.6-1.9A7.9 7.9 0 0 0 12 13Zm0-5.5c-3.2 0-6.1 1.2-8.3 3.2l1.6 1.9A10.2 10.2 0 0 1 12 10a10.2 10.2 0 0 1 6.7 2.6l1.6-1.9A12.7 12.7 0 0 0 12 7.5Z"
+              />
+            </svg>
+            Pengaturan Wi-Fi
+          </button>
+        </div>
+
+        <p class="hint">Periksa koneksi Wi-Fi sekolah, lalu tekan Coba Lagi.</p>
+      </section>
+
+    </main>
+
+    <script src="offline.js"></script>
+  </body>
+</html>

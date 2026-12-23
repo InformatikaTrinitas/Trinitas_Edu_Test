@@ -17,6 +17,8 @@
       --win-h:       #005A9E;
       --arm:         #7C3AED;
       --arm-h:       #5B21B6;
+      --linux:       #E95420;
+      --linux-h:     #C2410C;
       --bg:          #F8FAFF;
       --surface:     #FFFFFF;
       --border:      #E2E8F0;
@@ -92,6 +94,8 @@
       max-width: 900px;
       margin: -40px auto 60px;
       padding: 0 20px;
+      position: relative;
+      z-index: 2;
     }
 
     /* ── Section Label ── */
@@ -140,6 +144,7 @@
     .os-icon.mac  { background: #F3F4F6; }
     .os-icon.win  { background: #EFF6FF; }
     .os-icon.arm  { background: #F5F3FF; }
+    .os-icon.linux { background: #FFF1E8; }
 
     .card-title { font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
     .card-sub   { font-size: .82rem; color: var(--muted); margin-top: 2px; }
@@ -183,6 +188,8 @@
     .btn-dl.win:hover  { background: var(--win-h); }
     .btn-dl.arm  { background: var(--arm); }
     .btn-dl.arm:hover  { background: var(--arm-h); }
+    .btn-dl.linux  { background: var(--linux); }
+    .btn-dl.linux:hover  { background: var(--linux-h); }
 
     /* span size hint inside button */
     .btn-dl .file-size {
@@ -294,7 +301,7 @@
       </svg>
     </div>
     <h1>Trinitas Edu Test</h1>
-    <p>Unduh aplikasi resmi untuk perangkat Anda. Tersedia untuk macOS &amp; Windows.</p>
+    <p>Unduh aplikasi resmi untuk perangkat Anda. Tersedia untuk macOS, Windows &amp; Linux.</p>
     <span class="badge">&#x2B07;&nbsp; Download Center</span>
   </header>
 
@@ -310,6 +317,7 @@
       <span>
         <strong>Cara memilih versi yang tepat:</strong> Untuk macOS, unduh versi <strong>Universal</strong> yang berjalan pada semua Mac (Intel &amp; Apple Silicon).
         Untuk Windows, pilih <strong>ARM64</strong> jika menggunakan PC/laptop berbasis chip ARM (mis. Snapdragon X), atau pilih <strong>x64</strong> untuk PC/laptop Intel &amp; AMD 64-bit.
+        Untuk Linux, unduh paket <strong>TAR.GZ (x64)</strong>, ekstrak, lalu jalankan <strong>install.sh</strong>.
       </span>
     </div>
 
@@ -416,14 +424,60 @@
       </div><!-- .arch-grid -->
     </div><!-- .win-section -->
 
+    <!-- ─── Linux Section ─── -->
+    <p class="section-label">Linux</p>
+    <div class="cards" style="margin-bottom: 32px;">
+      <div class="card">
+        <div class="card-header">
+          <div class="os-icon linux">
+            <!-- Tux (Linux) icon -->
+            <svg width="30" height="30" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 6c-6 0-9 5-9 11 0 3 1 6 2 8-2 2-4 6-4 11 0 4 2 8 4 10l-3 6c-1 2 0 4 2 4h16c2 0 3-2 2-4l-3-6c2-2 4-6 4-10 0-5-2-9-4-11 1-2 2-5 2-8 0-6-3-11-9-11z" fill="#111827"/>
+              <path d="M32 20c-4 0-7 3-7 7 0 4 1 7 3 9 1 1 2 2 4 2s3-1 4-2c2-2 3-5 3-9 0-4-3-7-7-7z" fill="#fff"/>
+              <circle cx="28.5" cy="12" r="1.7" fill="#fff"/>
+              <circle cx="35.5" cy="12" r="1.7" fill="#fff"/>
+              <circle cx="29" cy="12.3" r=".75" fill="#111827"/>
+              <circle cx="35" cy="12.3" r=".75" fill="#111827"/>
+              <path d="M29 15h6l-3 4z" fill="#F59E0B"/>
+              <path d="M24 52h7l-2 5h-6zM33 52h7l1 5h-6z" fill="#F59E0B"/>
+            </svg>
+          </div>
+          <div>
+            <div class="card-title">Linux x64</div>
+            <div class="card-sub">Ubuntu, Debian, Fedora, Arch &amp; turunannya</div>
+          </div>
+        </div>
+        <div class="meta-row">
+          <span class="meta-pill">📦 TAR.GZ</span>
+          <span class="meta-pill">🔖 v1.0.0</span>
+          <span class="meta-pill">📐 382 KB</span>
+          <span class="meta-pill">🦀 Rust + WebKitGTK</span>
+        </div>
+        <p class="arch-desc" style="margin-bottom: 16px;">
+          Ekstrak arsip, lalu jalankan <strong>./install.sh</strong> untuk memasang ke menu aplikasi.
+          Butuh GTK 3 + WebKitGTK 4.1. Mode kiosk terkunci penuh pada sesi X11 (Xorg).
+        </p>
+        <a href="linux/Trinitas_Edu_Test-linux-x64.tar.gz" class="btn-dl linux" download>
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download untuk Linux
+          <span class="file-size">382 KB</span>
+        </a>
+      </div>
+    </div>
+
     <!-- Requirements note -->
     <div class="info-box" style="background:#F0FDF4; border-color:#BBF7D0; color:#166534;">
       <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
       </svg>
       <span>
-        <strong>Persyaratan Sistem:</strong> macOS 11 Big Sur atau lebih baru &nbsp;|&nbsp; Windows 10 / 11 (64-bit atau ARM64).
-        Ekstrak file ZIP lalu jalankan aplikasi di dalamnya. Untuk windows silakan buka file .exe kemudian lakukan instalasi      </span>
+        <strong>Persyaratan Sistem:</strong> macOS 11 Big Sur atau lebih baru &nbsp;|&nbsp; Windows 10 / 11 (64-bit atau ARM64) &nbsp;|&nbsp; Linux dengan GTK 3 + WebKitGTK 4.1 (Ubuntu 22.04+, Debian 12+, Fedora, Arch).
+        Ekstrak file ZIP lalu jalankan aplikasi di dalamnya. Untuk Windows silakan buka file .exe kemudian lakukan instalasi. Untuk Linux, ekstrak TAR.GZ lalu jalankan <strong>./install.sh</strong>; mode kiosk penuh memerlukan sesi X11 (Xorg).
+      </span>
     </div>
 
   </main>

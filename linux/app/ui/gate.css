@@ -1,0 +1,241 @@
+.gate {
+  height: calc(100% - 40px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 30px 14px;
+}
+
+.gate-inner {
+  width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+}
+
+.badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent) 8%, var(--accent-deep) 92%);
+  box-shadow:
+    0 14px 30px rgba(57, 91, 220, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+h1 {
+  margin: 12px 0 0;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text);
+  text-align: center;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-2);
+  text-align: center;
+  max-width: 440px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.caption {
+  width: 100%;
+  margin-top: 16px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.classes {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.class-btn {
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.065);
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.class-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.13);
+  color: #fff;
+}
+
+.class-btn.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(45, 95, 220, 0.28);
+}
+
+.card {
+  width: 100%;
+  margin-top: 12px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.symbol {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.symbol.success {
+  color: var(--success);
+  background: rgba(71, 214, 148, 0.15);
+}
+
+.symbol.accent {
+  color: #8fb0ff;
+  background: rgba(77, 133, 255, 0.16);
+}
+
+.card-text {
+  min-width: 0;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.card-desc {
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.full {
+  width: 100%;
+  margin-top: 13px;
+}
+
+.field-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 13px;
+}
+
+.field-row .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.enter {
+  width: 104px;
+  flex: none;
+  padding: 0 12px;
+}
+
+.error {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: var(--text-2);
+  min-height: 16px;
+}
+
+.footer {
+  width: 440px;
+  margin-top: auto;
+  padding-top: 18px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wifi {
+  height: 30px;
+  padding: 0 11px;
+  font-size: 11.5px;
+}
+
+.version {
+  font-size: 10.5px;
+  color: var(--text-3);
+}
+
+.credit {
+  font-size: 10.5px;
+  color: var(--text-2);
+  text-align: center;
+}
+
+.hint {
+  font-size: 10px;
+  color: var(--text-3);
+  text-align: center;
+  line-height: 1.6;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  font-family: inherit;
+  font-size: 9.5px;
+  color: var(--text-2);
+}
